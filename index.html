@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Valentine 💖</title>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+/* Titres et container */
+h1 {
+    margin-top: 80px;
+    color: #fff;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+/* Boutons */
+button {
+    font-size: 22px;
+    padding: 15px 30px;
+    margin: 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+}
+#yes { background-color: #ff4d6d; color: white; }
+#no { position: absolute; background-color: #555; color: white; }
+
+/* Cœurs */
+.heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 20px;
+    color: rgba(255, 0, 100, 0.8);
+    z-index: 4;
+    animation-name: fallHeart;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+@keyframes fallHeart {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Tulipes */
+.tulip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 6;
+    font-size: 24px;
+    animation-name: fallTulip;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+@keyframes fallTulip {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Messages et sélecteurs */
+#message, #restaurants, #result, #music, #validate, #romantic {
+    display: none;
+    font-size: 26px;
+    margin-top: 25px;
+}
+#romantic {
+    font-size: 30px;
+    color: #fff;
+}
+select {
+    font-size: 22px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+#music a {
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    text-decoration: underline;
+}
+
+/* Canvas confettis */
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Screamer */
+#screamer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 9999;
+}
+#screamer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💖 Bébé Coeur, veux-tu être ma Valentine ? 💖</h1>
+    <button id="yes">Oui 😍</button>
+    <button id="no">Non 😈</button>
+
+    <div id="message">🎉 Génial ! Allons au restaurant alors ! 🍷🍝</div>
+
+    <div id="restaurants">
+        <p>Choisis le restaurant 👀</p>
+        <select id="restaurantSelect">
+            <option value="">-- Choisir --</option>
+            <option value="papilla">Papilla</option>
+            <option value="flams">Flam's</option>
+            <option value="poutinerie">La Poutinerie</option>
+            <option value="eataly">Eataly</option>
+            <option value="regent">Bistrot Régent</option>
+            <option value="etoiles">Restaurant 3 étoiles</option>
+            <option value="crado">Chez Mister Crado</option>
+            <option value="trantranzai">Trantranzai</option>
+            <option value="indien">Indien</option>
+            <option value="navigly">Navigly</option>
+        </select>
+    </div>
+
+    <div id="result"></div>
+    <button id="validate">Valider le choix 💕</button>
+
+    <div id="romantic">
+        🌷 Pour toi, mille tulipes et tout mon amour.  
+        Merci d’être ma Valentine, aujourd’hui et tous les jours 💖
+    </div>
+
+    <div id="music">
+        <a href="https://www.youtube.com/watch?v=jhhqyPG4Ttw" target="_blank">
+            Un peu de musique d'ambiance ?
+        </a>
+    </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<!-- Screamer -->
+<div id="screamer">
+    <img src="https://preview.redd.it/had-a-nightmare-that-there-was-a-screamer-v0-mlgiyps9p8fe1.jpeg?auto=webp&s=80b37c3c99111646192a36a3a35d7116c9d199c7" alt="SCREAMER">
+    <audio id="scream-audio">
+        <source src="https://www.soundjay.com/human_c2026/sounds/man-scream-02.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+/* Cœurs sur tout l'écran */
+for (let i = 0; i < 50; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (16 + Math.random() * 30) + "px";
+    h.style.animationDuration = (5 + Math.random() * 5) + "s";
+    h.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(h);
+}
+
+/* Bouton NON qui fuit + screamer */
+const noBtn = document.getElementById("no");
+function moveNo() {
+    noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+}
+moveNo();
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("click", () => {
+    const s = document.getElementById("screamer");
+    s.style.display = "block";
+    document.getElementById("scream-audio").play();
+});
+
+/* Bouton OUI */
+document.getElementById("yes").addEventListener("click", () => {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("restaurants").style.display = "block";
+    startConfetti();
+    setTimeout(() => document.getElementById("music").style.display = "block", 30000);
+});
+
+/* Restaurants */
+const good = ["papilla","flams","poutinerie","eataly"];
+document.getElementById("restaurantSelect").addEventListener("change", e => {
+    const result = document.getElementById("result");
+    const validate = document.getElementById("validate");
+    result.style.display = "block";
+    validate.style.display = "none";
+
+    if (good.includes(e.target.value)) {
+        result.innerHTML = "😍 Excellent choix !";
+        validate.style.display = "inline-block";
+    } else if (e.target.value !== "") {
+        result.innerHTML = "❌ Mauvais choix… essaie encore 😅";
+    }
+});
+
+/* Validation finale */
+document.getElementById("validate").addEventListener("click", () => {
+    document.getElementById("romantic").style.display = "block";
+    spawnTulips();
+});
+
+/* Confettis */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+let confettis = [];
+
+function startConfetti() {
+    for (let i = 0; i < 200; i++) {
+        confettis.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height-canvas.height,
+            r: Math.random()*6+4,
+            d: Math.random()*10+5,
+            c: `hsl(${Math.random()*360},100%,50%)`
+        });
+    }
+    animateConfetti();
+}
+function animateConfetti() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confettis.forEach(c=>{
+        ctx.beginPath();
+        ctx.fillStyle=c.c;
+        ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
+        ctx.fill();
+        c.y+=c.d*0.5;
+        if(c.y>canvas.height)c.y=-10;
+    });
+    requestAnimationFrame(animateConfetti);
+}
+
+/* Tulipes qui spawnent du haut */
+function spawnTulips() {
+    for (let i = 0; i < 50; i++) {
+        const t = document.createElement("div");
+        t.className = "tulip";
+        t.innerHTML = "🌷";
+        t.style.left = Math.random()*100 + "vw";
+        t.style.fontSize = (20 + Math.random() * 20) + "px";
+        t.style.animationDuration = (4 + Math.random() * 4) + "s";
+        t.style.animationDelay = Math.random() * 2 + "s";
+        document.body.appendChild(t);
+    }
+}
+</script>
+
+</body>
+</html>
